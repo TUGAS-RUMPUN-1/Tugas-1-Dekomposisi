@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NutriDecom - Belajar Informatika & Gizi</title>
+<!-- Tailwind CSS untuk styling -->
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+.tab-content { display: none; animation: fadeIn 0.5s ease-in-out; }
+.tab-content.active { display: block; }
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(10px); }
+to { opacity: 1; transform: translateY(0); }
+}
+.chart-circle {
+fill: transparent; stroke-width: 20;
+transition: stroke-dasharray 0.5s ease, stroke-dashoffset 0.5s ease;
+}
+</style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-900 pb-20">
+
+<!-- Header -->
+<header class="bg-white border-b sticky top-0 z-50">
+<div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="bg-blue-600 p-2 rounded-lg">
+<svg class="text-white w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path></svg>
+</div>
+<h1 class="font-bold text-xl tracking-tight text-blue-900">NutriDecom</h1>
+</div>
+<nav class="hidden md:flex gap-1" id="desktopNav">
+<button onclick="switchTab('materi')" class="nav-btn px-4 py-2 rounded-lg transition-colors text-blue-600 bg-blue-50 font-semibold" data-target="materi">Materi</button>
+<button onclick="switchTab('simulator')" class="nav-btn px-4 py-2 rounded-lg transition-colors text-slate-500 hover:bg-slate-50" data-target="simulator">Simulator</button>
+</nav>
+
+<!-- Tampilan Nama User / Tombol Login (Kosong di awal, akan diisi JS saat berhasil absen) -->
+<div class="hidden md:flex items-center gap-2 border-l pl-4 ml-2" id="userAreaDesktop">
+<!-- Akan diisi nama siswa setelah absen -->
+</div>
+<!-- Mobile User Info -->
+<div class="md:hidden" id="userAreaMobile">
+<!-- Akan diisi inisial siswa setelah absen -->
+</div>
+</div>
+</header>
+
+<main class="max-w-5xl mx-auto px-4 py-8">
+<!-- TAB 1: MATERI -->
+<div id="materi" class="tab-content active space-y-8">
+<section class="text-center space-y-4 max-w-2xl mx-auto">
+<span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Berpikir Komputasional</span>
+<h2 class="text-3xl font-extrabold text-slate-800">Dekomposisi Nutrisi Makanan</h2>
+<p class="text-slate-600 leading-relaxed">Belajar cara memecah masalah besar (makanan) menjadi bagian-bagian kecil yang terstruktur (data gizi).</p>
+</section>
+
+<div class="grid md:grid-cols-3 gap-6">
+<div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 border-t-4 border-t-blue-500 flex flex-col">
+<div class="bg-blue-50 w-12 h-12 rounded-xl flex items-center justify-center mb-4 text-blue-600">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+</div>
+<h3 class="font-bold text-lg mb-3">1. Dekomposisi</h3>
+<div class="space-y-3 flex-1">
+<p class="text-sm text-slate-600 leading-relaxed">
+<strong class="text-slate-800">Konsep:</strong> Teknik dasar Informatika untuk memecah masalah yang rumit dan besar menjadi bagian-bagian kecil yang lebih mudah diselesaikan.
+</p>
+<p class="text-sm text-slate-600 leading-relaxed">
+<strong class="text-blue-700">Praktik Gizi:</strong> Kita tidak melihat makanan sebagai "Satu Piring Nasi Goreng". Kita membedahnya menjadi bahan baku (Nasi, Telur, Minyak), lalu membedahnya lagi menjadi satuan angka gizi pasti (Gram Karbohidrat, Gram Protein, Gram Lemak).
+</p>
+</div>
+</div>
+<div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 border-t-4 border-t-green-500 flex flex-col">
+<div class="bg-green-50 w-12 h-12 rounded-xl flex items-center justify-center mb-4 text-green-600">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path></svg>
+</div>
+<h3 class="font-bold text-lg mb-3">2. Struktur Data</h3>
+<div class="space-y-3 flex-1">
+<p class="text-sm text-slate-600 leading-relaxed">
+<strong class="text-slate-800">Konsep:</strong> Komputer tidak bisa membaca kalimat panjang. Struktur Data adalah cara menyusun informasi mentah ke dalam format baku agar mesin bisa menghitungnya.
+</p>
+<p class="text-sm text-slate-600 leading-relaxed">
+<strong class="text-green-700">Praktik Gizi:</strong> Memindahkan angka-angka acak dari kemasan ke dalam tabel kolom dan baris. Kolom harus menggunakan nama variabel yang jelas (seperti <code class="bg-slate-100 px-1 rounded text-xs">protein_g</code>) tanpa spasi agar rumus matematika komputer dapat bekerja.
+</p>
+</div>
+</div>
+
+<div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 border-t-4 border-t-purple-500 flex flex-col">
+<div class="bg-purple-50 w-12 h-12 rounded-xl flex items-center justify-center mb-4 text-purple-600">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"></path></svg>
+</div>
+<h3 class="font-bold text-lg mb-3">3. Visualisasi</h3>
+<div class="space-y-3 flex-1">
+<p class="text-sm text-slate-600 leading-relaxed">
+<strong class="text-slate-800">Konsep:</strong> Otak manusia memproses gambar ribuan kali lebih cepat daripada teks. Visualisasi mengubah deretan angka membosankan menjadi grafik interaktif yang bermakna.
+</p>
+<p class="text-sm text-slate-600 leading-relaxed">
+<strong class="text-purple-700">Praktik Gizi:</strong> Angka terstruktur tadi diolah menjadi <em>Pie Chart</em> (Diagram Lingkaran). Hanya dengan melihat warna yang mendominasi grafik, siswa langsung tahu apakah makanannya seimbang atau terlalu banyak lemak.
+</p>
+</div>
+</div>
+</div>
+
+<!-- Banner CTA -->
+<div class="bg-gradient-to-br from-blue-600 to-blue-800 text-white rounded-2xl p-8 shadow-sm text-center">
+<h3 class="text-2xl font-bold mb-2">Siap Mencoba?</h3>
+<p class="text-blue-100 mb-6">Pindah ke tab Simulator untuk membedah nutrisi makananmu!</p>
+<button onclick="switchTab('simulator')" class="inline-flex px-6 py-3 rounded-xl transition-all duration-200 font-bold items-center justify-center gap-2 bg-white text-blue-700 hover:bg-blue-50">
+Buka Simulator
+</button>
+</div>
+</div>
+
+<!-- TAB 2: SIMULATOR -->
+<div id="simulator" class="tab-content space-y-8">
+<div class="bg-blue-50 border-l-4 border-blue-400 p-4 rounded-r-lg mb-6 shadow-sm" id="instruksiSimulator">
+<p class="text-sm text-blue-800">
+<strong>Tugas Praktikum:</strong> Masukkan data nutrisi makanan dari kemasan yang Anda bawa. Setelah selesai melihat hasil grafiknya, klik tombol <strong>"Selesai Simulasi & Kirim Absensi"</strong> di bawah grafik.
+</p>
+</div>
+<div class="grid lg:grid-cols-2 gap-8">
+<!-- Kolom Kiri: Input & Tabel -->
+<div class="space-y-6">
+<!-- Form Input -->
+<div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+<h3 class="font-bold text-lg mb-4 flex items-center gap-2">
+<svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg> Input Data Makanan
+</h3>
+<div class="grid gap-4">
+<div>
+<label class="text-xs font-bold text-slate-500 uppercase">Nama Makanan</label>
+<input type="text" id="inputNama" placeholder="Contoh: Susu Coklat" class="w-full px-4 py-2 border rounded-xl mt-1 outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500">
+</div>
+<div class="grid grid-cols-3 gap-3">
+<div>
+<label class="text-xs font-bold text-slate-500 uppercase">Karbo (g)</label>
+<input type="number" id="inputKarbo" placeholder="0" class="w-full px-4 py-2 border rounded-xl mt-1 outline-none focus:border-blue-500">
+</div>
+<div>
+<label class="text-xs font-bold text-slate-500 uppercase">Protein (g)</label>
+<input type="number" id="inputProtein" placeholder="0" class="w-full px-4 py-2 border rounded-xl mt-1 outline-none focus:border-blue-500">
+</div>
+<div>
+<label class="text-xs font-bold text-slate-500 uppercase">Lemak (g)</label>
+<input type="number" id="inputLemak" placeholder="0" class="w-full px-4 py-2 border rounded-xl mt-1 outline-none focus:border-blue-500">
+</div>
+</div>
+<button onclick="tambahDataMakanan()" class="w-full mt-2 bg-blue-600 text-white hover:bg-blue-700 px-4 py-2 rounded-xl font-bold transition-colors shadow-sm">Tambahkan ke Tabel</button>
+</div>
+</div>
+
+<!-- Tabel Data -->
+<div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+<div class="p-4 bg-slate-50 border-b">
+<h3 class="font-bold flex items-center gap-2 text-slate-700">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg> Data Terstruktur
+</h3>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-slate-50 text-slate-500 text-xs uppercase border-b">
+<tr>
+<th class="px-4 py-3">Nama</th><th class="px-4 py-3">K</th><th class="px-4 py-3">P</th><th class="px-4 py-3">L</th><th class="px-4 py-3">Aksi</th>
+</tr>
+</thead>
+<tbody id="tabelBody" class="divide-y text-sm">
+<tr id="barisKosong">
+<td colspan="5" class="px-4 py-10 text-center text-slate-400">Belum ada data.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+<!-- Kolom Kanan: Visualisasi Grafik -->
+<div class="space-y-6">
+<div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 h-full flex flex-col relative">
+<h3 class="font-bold text-lg mb-6 flex items-center gap-2">
+<svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"></path></svg> Visualisasi Gizi
+</h3>
+<div id="chartKosong" class="flex flex-col items-center justify-center flex-1 text-slate-400 gap-4 min-h-[250px]">
+<p class="text-center">Masukkan minimal 1 data untuk melihat grafik.</p>
+</div>
+
+<div id="chartContainer" class="hidden space-y-8 flex-1">
+<div class="flex justify-center relative">
+<svg viewBox="0 0 100 100" class="w-48 h-48 -rotate-90">
+<circle id="svgKarbo" class="chart-circle" cx="50" cy="50" r="40" stroke="#3b82f6" stroke-dasharray="0 251.2"></circle>
+<circle id="svgProtein" class="chart-circle" cx="50" cy="50" r="40" stroke="#22c55e" stroke-dasharray="0 251.2" stroke-dashoffset="0"></circle>
+<circle id="svgLemak" class="chart-circle" cx="50" cy="50" r="40" stroke="#f59e0b" stroke-dasharray="0 251.2" stroke-dashoffset="0"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center flex-col pointer-events-none">
+<span class="text-xs text-slate-400 font-bold uppercase">Total</span>
+<span id="labelTotalGizi" class="text-xl font-black text-slate-800">0g</span>
+</div>
+</div>
+</div>
+
+<!-- Tombol Selesai & Absen -->
+<div class="mt-8 text-center border-t border-slate-100 pt-6">
+<button onclick="cekDataDanAbsen()" class="w-full bg-green-600 text-white px-6 py-3 rounded-xl font-bold hover:bg-green-700 shadow-sm transition-colors flex justify-center items-center gap-2">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+Selesai Simulasi & Kirim Absensi
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+
+<!-- Navigasi Bawah (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t flex justify-around p-3 z-50 shadow-lg" id="mobileNav">
+<button onclick="switchTab('materi')" class="nav-btn flex flex-col items-center gap-1 text-blue-600" data-target="materi">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+<span class="text-[10px] font-bold uppercase">Materi</span>
+</button>
+<button onclick="switchTab('simulator')" class="nav-btn flex flex-col items-center gap-1 text-slate-400" data-target="simulator">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path></svg>
+<span class="text-[10px] font-bold uppercase">Simulasi</span>
+</button>
+</nav>
+
+<!-- ============================================== -->
+<!-- MODAL ABSENSI -->
+<!-- ============================================== -->
+<div id="modalAuth" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[100] hidden items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+<div class="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden transform scale-95 transition-transform duration-300" id="modalAuthContent">
+<div class="bg-green-600 p-6 text-white text-center relative">
+<button onclick="tutupModalAbsen()" class="absolute right-4 top-4 text-white/70 hover:text-white">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+</button>
+<div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3">
+<svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+</div>
+<h2 class="text-2xl font-bold">Absensi Praktikum</h2>
+<p class="text-green-100 text-sm mt-1">Simulasi selesai! Masukkan data Anda untuk rekam kehadiran.</p>
+</div>
+<div class="p-6">
+<!-- Loading State -->
+<div id="loadingState" class="hidden flex-col items-center justify-center py-4">
+<svg class="animate-spin h-8 w-8 text-green-600 mb-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+<path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+</svg>
+<p class="text-sm text-slate-500 font-medium">Menyimpan data ke server...</p>
+</div>
+
+<!-- Form -->
+<form id="formAbsen" class="space-y-4" onsubmit="prosesAbsensi(event)">
+<div>
+<label class="text-xs font-bold text-slate-500 uppercase">Nama Lengkap</label>
+<input type="text" id="inputNamaSiswa" required placeholder="Contoh: Budi Santoso" class="w-full px-4 py-2 border border-slate-200 rounded-xl mt-1 outline-none focus:ring-2 focus:ring-green-500/20 focus:border-green-500">
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="text-xs font-bold text-slate-500 uppercase">Kelas</label>
+<select id="inputKelasSiswa" required class="w-full px-4 py-2 border border-slate-200 rounded-xl mt-1 outline-none focus:ring-2 focus:ring-green-500/20 focus:border-green-500 bg-white">
+<option value="">Pilih</option>
+<option value="8A">8A</option><option value="8B">8B</option><option value="8C">8C</option>
+<option value="8D">8D</option><option value="8E">8E</option><option value="8F">8F</option>
+<option value="8G">8G</option>
+</select>
+</div>
+<div>
+<label class="text-xs font-bold text-slate-500 uppercase">No. Absen</label>
+<input type="number" id="inputNoAbsen" required placeholder="00" min="1" max="50" class="w-full px-4 py-2 border border-slate-200 rounded-xl mt-1 outline-none focus:ring-2 focus:ring-green-500/20 focus:border-green-500">
+</div>
+</div>
+<button type="submit" class="w-full bg-green-600 text-white rounded-xl py-3 font-bold hover:bg-green-700 transition-colors mt-4 shadow-sm">Simpan Absen</button>
+</form>
+</div>
+</div>
+</div>
+
+<!-- SCRIPT APLIKASI -->
+<script>
+// --- 1. NAVIGASI TABS ---
+function switchTab(tabId) {
+document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+document.getElementById(tabId).classList.add('active');
+const isDesktop = window.innerWidth >= 768; // Deteksi layar
+document.querySelectorAll('.nav-btn').forEach(btn => {
+btn.classList.remove('text-blue-600', 'bg-blue-50', 'font-semibold');
+btn.classList.add('text-slate-500');
+if(btn.dataset.target === tabId) {
+btn.classList.add('text-blue-600', 'font-semibold');
+if(isDesktop) btn.classList.add('bg-blue-50');
+}
+});
+}
+
+// --- 2. LOGIKA SIMULATOR GIZI ---
+let arrDataGizi = [];
+const C_SVG_CIRCUMFERENCE = 251.2;
+
+function tambahDataMakanan() {
+const nama = document.getElementById('inputNama').value.trim();
+const karbo = parseFloat(document.getElementById('inputKarbo').value) || 0;
+const protein = parseFloat(document.getElementById('inputProtein').value) || 0;
+const lemak = parseFloat(document.getElementById('inputLemak').value) || 0;
+
+if (!nama) { alert("Mohon isi nama makanan!"); return; }
+
+arrDataGizi.push({ id: Date.now(), nama: nama, karbo: karbo, protein: protein, lemak: lemak });
+
+// Kosongkan input form
+document.getElementById('inputNama').value = '';
+document.getElementById('inputKarbo').value = '';
+document.getElementById('inputProtein').value = '';
+document.getElementById('inputLemak').value = '';
+
+renderTabel();
+hitungDanUpdateGrafik();
+}
+
+function hapusData(id) {
+arrDataGizi = arrDataGizi.filter(item => item.id !== id);
+renderTabel();
+hitungDanUpdateGrafik();
+}
+
+function renderTabel() {
+const tbody = document.getElementById('tabelBody');
+const barisKosong = document.getElementById('barisKosong');
+
+Array.from(tbody.children).forEach(child => { if (child.id !== 'barisKosong') tbody.removeChild(child); });
+
+if (arrDataGizi.length === 0) {
+barisKosong.style.display = 'table-row';
+} else {
+barisKosong.style.display = 'none';
+arrDataGizi.forEach(item => {
+const tr = document.createElement('tr');
+tr.className = 'hover:bg-slate-50';
+tr.innerHTML = `
+<td class="px-4 py-3 font-medium">${item.nama}</td><td class="px-4 py-3">${item.karbo}</td>
+<td class="px-4 py-3">${item.protein}</td><td class="px-4 py-3">${item.lemak}</td>
+<td class="px-4 py-3 text-red-500 cursor-pointer" onclick="hapusData(${item.id})">Hapus</td>
+`;
+tbody.appendChild(tr);
+});
+}
+}
+
+function hitungDanUpdateGrafik() {
+const chartKosong = document.getElementById('chartKosong');
+const chartContainer = document.getElementById('chartContainer');
+
+if (arrDataGizi.length === 0) {
+chartKosong.classList.remove('hidden'); chartKosong.classList.add('flex');
+chartContainer.classList.add('hidden');
+return;
+}
+
+chartKosong.classList.add('hidden'); chartKosong.classList.remove('flex');
+chartContainer.classList.remove('hidden');
+
+let totK = 0, totP = 0, totL = 0;
+arrDataGizi.forEach(item => { totK += item.karbo; totP += item.protein; totL += item.lemak; });
+const totSemua = totK + totP + totL;
+
+document.getElementById('labelTotalGizi').innerText = totSemua + 'g';
+if (totSemua > 0) {
+const karboProp = (totK / totSemua) * C_SVG_CIRCUMFERENCE;
+const proteinProp = (totP / totSemua) * C_SVG_CIRCUMFERENCE;
+const lemakProp = (totL / totSemua) * C_SVG_CIRCUMFERENCE;
+
+document.getElementById('svgKarbo').style.strokeDasharray = `${karboProp} ${C_SVG_CIRCUMFERENCE}`;
+document.getElementById('svgProtein').style.strokeDasharray = `${proteinProp} ${C_SVG_CIRCUMFERENCE}`;
+document.getElementById('svgProtein').style.strokeDashoffset = `-${karboProp}`;
+document.getElementById('svgLemak').style.strokeDasharray = `${lemakProp} ${C_SVG_CIRCUMFERENCE}`;
+document.getElementById('svgLemak').style.strokeDashoffset = `-${karboProp + proteinProp}`;
+}
+}
+
+// --- 3. LOGIKA ABSENSI & GAS ---
+let userData = null;
+
+function cekDataDanAbsen() {
+if (arrDataGizi.length === 0) {
+alert("Praktikum belum selesai. Silakan masukkan minimal 1 data makanan ke dalam tabel.");
+return;
+}
+// Buka Modal Absen
+const modal = document.getElementById('modalAuth');
+const konten = document.getElementById('modalAuthContent');
+modal.classList.remove('hidden'); modal.classList.add('flex');
+setTimeout(() => { modal.classList.remove('opacity-0'); konten.classList.remove('scale-95'); konten.classList.add('scale-100'); }, 10);
+}
+
+function tutupModalAbsen() {
+const modal = document.getElementById('modalAuth');
+const konten = document.getElementById('modalAuthContent');
+modal.classList.add('opacity-0'); konten.classList.remove('scale-100'); konten.classList.add('scale-95');
+setTimeout(() => { modal.classList.add('hidden'); modal.classList.remove('flex'); }, 300);
+}
+
+function updateUIDataUser() {
+if (userData) {
+const userInitial = userData.nama.charAt(0).toUpperCase();
+// Update Header
+document.getElementById('userAreaDesktop').innerHTML = `<div class="flex items-center gap-3"><div class="text-right"><div class="text-sm font-bold">${userData.nama}</div><div class="text-[10px] text-slate-500">${userData.kelas} - No.${userData.noAbsen}</div></div><div class="w-10 h-10 bg-green-100 text-green-700 rounded-full flex items-center justify-center font-bold text-lg">${userInitial}</div></div>`;
+document.getElementById('userAreaMobile').innerHTML = `<div class="w-8 h-8 bg-green-100 text-green-700 rounded-full flex items-center justify-center font-bold">${userInitial}</div>`;
+// Sembunyikan Tombol Absen di Bawah Grafik
+const btnSelesai = document.querySelector('button[onclick="cekDataDanAbsen()"]');
+if (btnSelesai) btnSelesai.parentElement.style.display = 'none';
+
+// Ubah Pesan Instruksi
+const instruksi = document.getElementById('instruksiSimulator');
+if(instruksi) {
+instruksi.className = "bg-green-50 border-l-4 border-green-400 p-4 rounded-r-lg mb-6 shadow-sm";
+instruksi.innerHTML = `<p class="text-sm text-green-800"><strong>Tugas Selesai!</strong> Data praktikum dan absensi atas nama <strong>${userData.nama}</strong> telah direkam oleh sistem.</p>`;
+}
+}
+}
+
+function prosesAbsensi(e) {
+e.preventDefault();
+// Ambil data yang dimasukkan siswa (JSON stringify data gizi untuk disimpan sebagai history)
+const dataToSave = {
+nama: document.getElementById('inputNamaSiswa').value,
+kelas: document.getElementById('inputKelasSiswa').value,
+noAbsen: document.getElementById('inputNoAbsen').value,
+waktuTugasSelesai: new Date().toLocaleString('id-ID'),
+ringkasanData: JSON.stringify(arrDataGizi)
+};
+
+document.getElementById('formAbsen').classList.add('hidden');
+document.getElementById('loadingState').classList.remove('hidden');
+document.getElementById('loadingState').classList.add('flex');
+
+// --- FUNGSI MENGHUBUNGI GOOGLE APPS SCRIPT ---
+google.script.run
+.withSuccessHandler(function(response) {
+userData = dataToSave;
+tutupModalAbsen();
+updateUIDataUser();
+})
+.withFailureHandler(function(error) {
+alert('Terjadi kesalahan saat menyimpan data: ' + error.message);
+document.getElementById('formAbsen').classList.remove('hidden');
+document.getElementById('loadingState').classList.add('hidden');
+document.getElementById('loadingState').classList.remove('flex');
+})
+.simpanDataAbsensi(dataToSave);
+}
+</script>
+</body>
+</html>
